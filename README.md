@@ -21,7 +21,8 @@ docs/javascripts/     MathJax configuration
 mkdocs.yml            MkDocs configuration (site navigation, theme, extensions)
 requirements.txt      Python dependencies for building the site
 make_pdf.sh           script that generates the PDF manual
-scripts/              make_download_page.py: download page and updates.json
+scripts/              make_download_page.py: download page and updates.json;
+                      download_stats.py: download counts
 .github/workflows/    GitHub Actions workflow for GitHub Pages deployment
 ```
 
@@ -67,6 +68,21 @@ Steps:
 4. regenerate the PDF manual and copy it into EXPO:
    `bash make_pdf.sh ~/expo2/share/expo/docs/expo_manual.pdf`;
 5. commit and push `docs/download.md`, `docs/changelog.md` and `docs/updates.json`.
+
+## Download statistics
+
+cnrbox records every download from a public link in the activity stream of the
+account. `scripts/download_stats.py` saves the downloads of the EXPO packages to
+`~/cnrbox/software/expo_stats/expo_downloads.csv` (the activity stream expires after
+some months) and prints the number of downloads per file, version and platform:
+
+```bash
+python3 scripts/download_stats.py             # update the CSV and print the report
+python3 scripts/download_stats.py --offline   # report only
+```
+
+Run it regularly, e.g. daily with cron:
+`0 7 * * * python3 /home/corrado/expo-docs/scripts/download_stats.py --quiet`.
 
 ## Citing EXPO
 

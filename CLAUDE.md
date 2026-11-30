@@ -40,6 +40,7 @@ docs/rietveld-theory.md, docs/superflip.md   drafts, not in nav (see below)
 mkdocs.yml               nav, theme, markdown extensions
 make_pdf.sh              PDF manual (pandoc + xelatex)
 scripts/make_download_page.py   download page and updates.json from cnrbox links
+scripts/download_stats.py       download counts from the cnrbox activity stream
 ```
 
 `use_directory_urls: false`: pages are published as `page.html` (e.g. `indexing.html`,
