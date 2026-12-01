@@ -79,7 +79,13 @@ some months) and prints the number of downloads per file, version and platform:
 ```bash
 python3 scripts/download_stats.py             # update the CSV and print the report
 python3 scripts/download_stats.py --offline   # report only
+python3 scripts/download_stats.py --page      # also write docs/download-stats.md
 ```
+
+`docs/download-stats.md` is published at
+<https://iccnr-xtal.github.io/expo-docs/download-stats.html>; it is not in the site
+navigation nor in the PDF manual. To update it, run the script with `--page`, then
+commit and push the page.
 
 Run it regularly, e.g. daily with cron:
 `0 7 * * * python3 /home/corrado/expo-docs/scripts/download_stats.py --quiet`.

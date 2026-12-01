@@ -60,6 +60,7 @@ nav:
 # from the download page)
 not_in_nav: |
   /changelog.md
+  /download-stats.md
   /rietveld-theory.md
   /superflip.md
 
